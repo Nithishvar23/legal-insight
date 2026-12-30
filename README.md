@@ -1,1 +1,3 @@
-# legal-insight
+# LegalIQChatBot
+
+Final Year Project

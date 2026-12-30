@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Legal IQ{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #343a40;
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: 300px;
+            background: linear-gradient(to bottom, #2c3e50, #1a252f);
+            color: white;
+            position: fixed;
+            height: 100%;
+            padding: 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+            overflow-y: auto;
+        }
+        .sidebar-header {
+            padding: 25px 20px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .feature-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .feature-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding-left: 25px;
+        }
+        .feature-item.active {
+            background-color: rgba(255, 255, 255, 0.15);
+            border-left: 4px solid #fff;
+        }
+        .feature-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .feature-title i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 25px;
+            text-align: center;
+        }
+        .feature-desc {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-left: 37px;
+        }
+        .action-button {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 12px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .action-button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        .main-content {
+            margin-left: 300px;
+            padding: 30px;
+            width: calc(100% - 300px);
+            flex: 1;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        .btn-primary {
+            background-color: #2c3e50;
+            border-color: #2c3e50;
+        }
+        .btn-primary:hover {
+            background-color: #1a252f;
+            border-color: #1a252f;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 250px;
+            }
+            .main-content {
+                margin-left: 250px;
+                width: calc(100% - 250px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                position: relative;
+                height: auto;
+            }
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            body {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">Legal IQ</div>
+        
+        <div class="feature-item active">
+            <div class="feature-title">
+                <i class="fas fa-file-alt"></i>
+                Document Analysis
+            </div>
+            <div class="feature-desc">
+                AI-powered document review that identifies key clauses, potential issues, and provides comprehensive summaries.
+                <div class="action-button">Explore</div>
+            </div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">
+                <i class="fas fa-globe-americas"></i>
+                Cross-Jurisdictional Analysis
+            </div>
+            <div class="feature-desc">
+                Automatically map document clauses across legal systems and highlight litigation risks for international contracts.
+                <div class="action-button">Analyze</div>
+            </div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">
+                <i class="fas fa-database"></i>
+                Case Database
+            </div>
+            <div class="feature-desc">
+                Search through thousands of precedents with our AI-enhanced similarity matching system.
+                <div class="action-button">Browse</div>
+            </div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">
+                <i class="fas fa-gavel"></i>
+                IPC Assistant
+            </div>
+            <div class="feature-desc">
+                Instant access to Indian Penal Code information with detailed explanations and references.
+                <div class="action-button">Consult</div>
+            </div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">
+                <i class="fas fa-check-circle"></i>
+                Compliance Review
+            </div>
+            <div class="feature-desc">
+                Automated compliance checking for contracts and legal documents with detailed reports.
+                <div class="action-button">Verify</div>
+            </div>
+        </div>
+        
+        <div class="feature-item">
+            <div class="feature-title">
+                <i class="fas fa-balance-scale"></i>
+                Cross Examination
+            </div>
+            <div class="feature-desc">
+                Generate strategic cross-examination questions based on case details and witness statements.
+                <div class="action-button">Prepare</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add interactivity to feature items
+        document.querySelectorAll('.feature-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.feature-item').forEach(el => {
+                    el.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

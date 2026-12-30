@@ -1,0 +1,243 @@
+{
+  "contract": {
+    "required_clauses": [
+      {
+        "name": "Termination Clause",
+        "patterns": [
+          "(?i)terminate(d|s|ing)?( this)? agreement",
+          "(?i)termination( rights| conditions| provisions)?",
+          "(?i)end of (the )?contract",
+          "(?i)either party may terminate",
+          "(?i)notice of termination",
+          "(?i)cease performance"
+        ],
+        "negative_patterns": [
+          "(?i)termination of employment",
+          "(?i)termination date of services agreement"
+        ],
+        "description": "Contracts must specify conditions, notice periods, and consequences of termination by either party.",
+        "regulation": "Contract Law",
+        "severity": "critical",
+        "example_compliant": "Either party may terminate this Agreement upon thirty (30) days’ written notice.",
+        "example_non_compliant": "The company may terminate at any time without notice."
+      },
+      {
+        "name": "Confidentiality Clause",
+        "patterns": [
+          "(?i)confidential( information| data)?",
+          "(?i)non[- ]disclosure",
+          "(?i)nda",
+          "(?i)keep confidential",
+          "(?i)proprietary (data|information)"
+        ],
+        "description": "Contracts should protect confidential and proprietary information shared during the relationship.",
+        "regulation": "Contract Law, Trade Secret Law",
+        "severity": "high",
+        "dependencies": ["Data Sharing Disclosure"]
+      },
+      {
+        "name": "Dispute Resolution Clause",
+        "patterns": [
+          "(?i)dispute resolution",
+          "(?i)settle disputes",
+          "(?i)arbitration( rules| clause)?",
+          "(?i)mediation( process)?",
+          "(?i)binding arbitration"
+        ],
+        "description": "Contracts should define how disputes will be resolved, including jurisdiction or arbitration rules.",
+        "regulation": "Contract Law",
+        "severity": "medium"
+      },
+      {
+        "name": "Governing Law Clause",
+        "patterns": [
+          "(?i)governed by the laws? of",
+          "(?i)law(s)? of [A-Z][a-z]+",
+          "(?i)applicable law"
+        ],
+        "description": "Contracts must specify the legal jurisdiction and governing law that apply to the agreement.",
+        "regulation": "Contract Law",
+        "severity": "medium"
+      },
+      {
+        "name": "Force Majeure Clause",
+        "patterns": [
+          "(?i)force majeure",
+          "(?i)acts of god",
+          "(?i)events beyond (our|their|the) control",
+          "(?i)unforeseeable circumstances"
+        ],
+        "description": "Contracts should account for unforeseeable events that prevent performance.",
+        "regulation": "Contract Law",
+        "severity": "medium"
+      },
+      {
+        "name": "Payment Terms",
+        "patterns": [
+          "(?i)payment shall be made",
+          "(?i)invoice (due|payable) within",
+          "(?i)payment terms?",
+          "(?i)net [0-9]{1,3} days",
+          "(?i)remit payment"
+        ],
+        "description": "Contracts must clearly outline payment schedules, amounts, and methods.",
+        "regulation": "Commercial Law",
+        "severity": "critical"
+      },
+      {
+        "name": "Liability Limitation",
+        "patterns": [
+          "(?i)limit of liability",
+          "(?i)liability shall not exceed",
+          "(?i)cap on damages",
+          "(?i)aggregate liability"
+        ],
+        "description": "Contracts should specify limits on each party's liability.",
+        "regulation": "Contract Law",
+        "severity": "medium"
+      }
+    ],
+    "prohibited_items": [
+      {
+        "name": "Unilateral Modification Clause",
+        "pattern": "(?i)party may (unilaterally )?modify this agreement (at any time|without consent)",
+        "description": "No party should be allowed to unilaterally alter the agreement without mutual consent.",
+        "regulation": "Contract Law",
+        "severity": "critical"
+      },
+      {
+        "name": "Unlimited Liability",
+        "pattern": "(?i)liability shall be unlimited",
+        "description": "Avoid clauses that impose unlimited liability on one party unless legally required.",
+        "regulation": "Contract Law",
+        "severity": "high"
+      },
+      {
+        "name": "Automatic Renewal Without Notice",
+        "pattern": "(?i)automatically renews? without (prior )?notice",
+        "description": "Contracts should not auto-renew without reasonable advance notice to the parties.",
+        "regulation": "Consumer Protection Law",
+        "severity": "medium"
+      },
+      {
+        "name": "One-Sided Termination Rights",
+        "pattern": "(?i)only (the )?(company|one party) may terminate",
+        "description": "Termination rights must be balanced and not one-sided.",
+        "regulation": "Contract Law",
+        "severity": "high"
+      }
+    ],
+    "recommendations": [
+      "Identify all parties with full legal names and addresses.",
+      "Include a clear scope of work or deliverables section.",
+      "Add indemnification clauses to protect against third-party claims.",
+      "Specify intellectual property ownership rights.",
+      "Provide a notice clause detailing how legal notices must be delivered.",
+      "Include a severability clause to preserve the rest of the contract if one part is invalid.",
+      "Add assignment clauses to regulate transfer of rights/obligations."
+    ]
+  },
+  "privacy_policy": {
+    "required_clauses": [
+      {
+        "name": "Data Collection Disclosure",
+        "patterns": [
+          "(?i)(information|data) we collect",
+          "(?i)collect(ed|ing)? personal (data|information)",
+          "(?i)data we (obtain|receive) about you"
+        ],
+        "description": "Must disclose the categories of personal data collected and the purpose of collection.",
+        "regulation": "GDPR, CCPA",
+        "severity": "critical"
+      },
+      {
+        "name": "Cookie Policy",
+        "patterns": [
+          "(?i)use of cookies",
+          "(?i)cookie policy",
+          "(?i)cookies we (use|employ)"
+        ],
+        "description": "Must disclose the use of cookies, their purpose, and how users can manage them.",
+        "regulation": "ePrivacy Directive, GDPR",
+        "severity": "medium"
+      },
+      {
+        "name": "User Rights Statement",
+        "patterns": [
+          "(?i)right to (access|delete|rectify)",
+          "(?i)data subject rights?",
+          "(?i)your privacy rights"
+        ],
+        "description": "Must inform users of their rights to access, correct, and delete personal data.",
+        "regulation": "GDPR, CCPA",
+        "severity": "high"
+      },
+      {
+        "name": "Data Sharing Disclosure",
+        "patterns": [
+          "(?i)share (your|user) data with",
+          "(?i)disclose (your|personal) information to",
+          "(?i)third parties we (share|provide)"
+        ],
+        "description": "Must state whether personal data is shared and with whom.",
+        "regulation": "GDPR, CCPA",
+        "severity": "high"
+      },
+      {
+        "name": "Security Measures",
+        "patterns": [
+          "(?i)secure (your|personal) (data|information)",
+          "(?i)protect (your|personal) (data|information)",
+          "(?i)security practices?",
+          "(?i)data encryption"
+        ],
+        "description": "Must disclose security measures taken to protect personal data.",
+        "regulation": "GDPR, ISO 27001",
+        "severity": "medium"
+      },
+      {
+        "name": "Data Retention Policy",
+        "patterns": [
+          "(?i)data retention",
+          "(?i)retain(ed|ing)? (your )?data",
+          "(?i)how long we (keep|store)"
+        ],
+        "description": "Must explain how long personal data is retained and why.",
+        "regulation": "GDPR",
+        "severity": "medium"
+      }
+    ],
+    "prohibited_items": [
+      {
+        "name": "Unlimited Data Sharing",
+        "pattern": "(?i)share your data with any third party( without restriction)?",
+        "description": "Cannot grant unlimited rights to share user data without restrictions.",
+        "regulation": "GDPR",
+        "severity": "critical"
+      },
+      {
+        "name": "No Opt-Out Option",
+        "pattern": "(?i)you cannot opt out",
+        "description": "Policies must allow users to opt out of certain types of data processing.",
+        "regulation": "GDPR, CCPA",
+        "severity": "high"
+      },
+      {
+        "name": "No Data Deletion",
+        "pattern": "(?i)we will not delete your data",
+        "description": "Policies must allow deletion of personal data upon request where applicable.",
+        "regulation": "GDPR",
+        "severity": "high"
+      }
+    ],
+    "recommendations": [
+      "Provide a clear contact method for privacy-related inquiries.",
+      "Explain how cross-border data transfers are handled.",
+      "Include information on lawful bases for processing personal data.",
+      "Disclose if automated decision-making or profiling is used.",
+      "Offer plain-language summaries for non-legal readers.",
+      "Link to third-party privacy policies where relevant.",
+      "Include versioning and last-updated date for transparency."
+    ]
+  }
+}

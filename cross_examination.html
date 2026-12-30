@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cross-Examination Builder | Legal Insight AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #e8e8e8;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --highlight: #f5f5f5;
+            --border-radius: 4px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--secondary);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        nav {
+            width: 260px;
+            background: var(--primary);
+            color: var(--secondary);
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+        }
+        
+        .logo-container {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            margin-right: 12px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            flex: 1;
+            padding: 1.5rem 0;
+            overflow-y: auto;
+        }
+        
+        .nav-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .nav-links li {
+            margin-bottom: 0.2rem;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--secondary);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255,255,255,0.1);
+            color: var(--secondary);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .nav-links i {
+            width: 24px;
+            text-align: center;
+            margin-right: 12px;
+            font-size: 1rem;
+        }
+        
+        .nav-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* Main Content */
+        main {
+            flex: 1;
+            background: var(--secondary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Cross-Examination Header */
+        .header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: var(--text-light);
+            max-width: 700px;
+        }
+        
+        /* Input Section */
+        .input-section {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .input-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .input-title i {
+            margin-right: 12px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            font-family: 'Roboto', sans-serif;
+            resize: vertical;
+            min-height: 200px;
+        }
+        
+        .file-upload-wrapper {
+            position: relative;
+            margin-top: 1rem;
+        }
+        
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .file-upload-label:hover {
+            background: #222;
+        }
+        
+        .file-upload-label i {
+            margin-right: 0.5rem;
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .analyze-btn {
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .analyze-btn:hover {
+            background: #222;
+        }
+        
+        /* Results Section */
+        .results-section {
+            display: none;
+            margin-top: 2rem;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        /* Testimony Pair */
+        .testimony-pair {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pair-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .pair-id {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .pair-similarity {
+            background: var(--primary);
+            color: var(--secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+        
+        .statement {
+            margin-bottom: 1.5rem;
+        }
+        
+        .statement-title {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .statement-content {
+            background: var(--highlight);
+            border-left: 3px solid var(--border);
+            padding: 1rem;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        }
+        
+        .issues-container {
+            margin: 1.5rem 0;
+        }
+        
+        .issues-title {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .issues-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .issue-tag {
+            background: var(--secondary);
+            border: 1px solid #d32f2f;
+            color: #d32f2f;
+            border-radius: 20px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        .questions-container {
+            margin-top: 1.5rem;
+        }
+        
+        .questions-title {
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .questions-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .question-item {
+            padding: 0.8rem;
+            border-left: 3px solid var(--primary);
+            margin-bottom: 0.8rem;
+            background: var(--highlight);
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+        
+        /* Testimony Graph Styles */
+        .graph-container {
+            margin: 2rem 0;
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            background: var(--secondary);
+        }
+        
+        .graph-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .graph-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        #testimony-graph {
+            width: 100%;
+            height: 500px;
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+        
+        #testimony-graph svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        #graph-details {
+            position: fixed;
+            top: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #aaa;
+            max-width: 30vw;
+            padding: 1em;
+            overflow: auto;
+            height: 95vh;
+            z-index: 1000;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .nav-links {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+            
+            .nav-links.active {
+                max-height: 500px;
+            }
+            
+            .logo-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+                color: var(--secondary);
+                font-size: 1.5rem;
+            }
+            
+            #graph-details {
+                max-width: 80vw;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .input-section {
+                padding: 1.5rem;
+            }
+            
+            .pair-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            #testimony-graph {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <a href="/" class="logo">
+                <i class="fas fa-balance-scale"></i>
+                <span>Legal Insight</span>
+            </a>
+            <i class="fas fa-bars mobile-menu-toggle" style="display: none;"></i>
+        </div>
+        
+        <div class="nav-links">
+            <ul>
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/document_analyzer"><i class="fas fa-file-contract"></i> Document Analysis</a></li>
+                <li><a href="/jurisdictional_analysis"><i class="fas fa-globe"></i> Cross-Jurisdictional Analysis</a></li>
+                <li><a href="/past_cases"><i class="fas fa-gavel"></i> Case Database</a></li>
+                <li><a href="/ipc_chatbot"><i class="fas fa-robot"></i> IPC Assistant</a></li>
+                <li><a href="/compliance_checker"><i class="fas fa-clipboard-check"></i> Compliance Review</a></li>
+                <li><a href="/cross_examination" class="active"><i class="fas fa-question-circle"></i> Cross Examination</a></li>
+            </ul>
+        </div>
+        
+        
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="header">
+                <h1><i class="fas fa-question-circle"></i> Cross-Examination Builder</h1>
+                <p>Analyze witness testimony to identify inconsistencies and generate powerful cross-examination questions.</p>
+            </div>
+            
+            <!-- Input Section -->
+            <form method="post" enctype="multipart/form-data" class="input-section">
+                <div class="form-group">
+                    <label>Paste witness testimony:</label>
+                    <textarea name="witness_text" id="witness-text" placeholder="Paste statements, deposition, affidavit..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Or upload document:</label>
+                    <div class="file-upload-wrapper">
+                        <label class="file-upload-label">
+                            <i class="fas fa-folder-open"></i> Choose File
+                            <input type="file" name="file" class="file-upload-input">
+                        </label>
+                        <div class="file-name">No file selected</div>
+                    </div>
+                    <small>Supported formats: PDF, DOCX, TXT</small>
+                </div>
+                
+                <button type="button" id="analyze-btn" class="analyze-btn">
+                    <i class="fas fa-search"></i> Analyze Testimony
+                </button>
+            </form>
+            
+            <!-- Testimony Graph Section -->
+            <div class="graph-container" id="graph-container" style="display: none;">
+                <div class="graph-header">
+                    <div class="graph-title">Testimony Relationship Graph</div>
+                </div>
+                <div id="testimony-graph"></div>
+            </div>
+            
+            <!-- Results Section -->
+            <div class="results-section" id="results-section">
+                <div class="results-header">
+                    <h2>Suggested Cross-Examination Lines</h2>
+                </div>
+                
+                <div class="testimony-pair">
+                    <div class="pair-header">
+                        <div class="pair-id">Pair #1</div>
+                        <div class="pair-similarity">Similarity: 87%</div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-title">Statement A:</div>
+                        <div class="statement-content">"I was at home all evening on the night of December 15th. I didn't leave my apartment at any point after 6 PM."</div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-title">Statement B:</div>
+                        <div class="statement-content">"Around 8 PM, I went out to get some food from the convenience store down the street because I was hungry."</div>
+                    </div>
+                    
+                    <div class="issues-container">
+                        <div class="issues-title">Identified Issues:</div>
+                        <div class="issues-list">
+                            <div class="issue-tag">Contradiction in timeline</div>
+                            <div class="issue-tag">Location inconsistency</div>
+                        </div>
+                    </div>
+                    
+                    <div class="questions-container">
+                        <div class="questions-title">Recommended Questions:</div>
+                        <ol class="questions-list">
+                            <li class="question-item">You stated you were at home all evening on December 15th. Is that correct?</li>
+                            <li class="question-item">Did you leave your apartment at any point after 6 PM that evening?</li>
+                            <li class="question-item">How do you explain your statement about going to the convenience store around 8 PM?</li>
+                            <li class="question-item">Which version of events is accurate - being home all evening or going out for food?</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="testimony-pair">
+                    <div class="pair-header">
+                        <div class="pair-id">Pair #2</div>
+                        <div class="pair-similarity">Similarity: 92%</div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-title">Statement A:</div>
+                        <div class="statement-content">"I've never met the defendant before this incident. I didn't know who he was."</div>
+                    </div>
+                    
+                    <div class="statement">
+                        <div class="statement-title">Statement B:</div>
+                        <div class="statement-content">"The defendant and I had a business relationship going back about two years. We worked together on several projects."</div>
+                    </div>
+                    
+                    <div class="issues-container">
+                        <div class="issues-title">Identified Issues:</div>
+                        <div class="issues-list">
+                            <div class="issue-tag">Relationship contradiction</div>
+                            <div class="issue-tag">Prior knowledge denial</div>
+                        </div>
+                    </div>
+                    
+                    <div class="questions-container">
+                        <div class="questions-title">Recommended Questions:</div>
+                        <ol class="questions-list">
+                            <li class="question-item">How long have you known the defendant?</li>
+                            <li class="question-item">Have you ever worked together on business projects?</li>
+                            <li class="question-item">Is it possible you've had a professional relationship for approximately two years?</li>
+                            <li class="question-item">How do you reconcile your statement about never meeting the defendant with evidence of your business relationship?</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- D3.js Library -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    
+    <script>
+        // Mobile menu toggle for smaller screens
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (toggle && window.innerWidth <= 992) {
+                toggle.style.display = 'block';
+                
+                toggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                });
+            }
+            
+            // File upload name display
+            const fileUpload = document.querySelector('.file-upload-input');
+            const fileName = document.querySelector('.file-name');
+            
+            fileUpload.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileName.textContent = this.files[0].name;
+                } else {
+                    fileName.textContent = 'No file selected';
+                }
+            });
+            
+            // Form submission handler
+            const analyzeBtn = document.getElementById('analyze-btn');
+            const resultsSection = document.getElementById('results-section');
+            const graphContainer = document.getElementById('graph-container');
+            const witnessText = document.getElementById('witness-text');
+            
+            analyzeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                const originalText = analyzeBtn.innerHTML;
+                analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+                analyzeBtn.disabled = true;
+                
+                // Simulate API call to get graph data
+                setTimeout(() => {
+                    // Sample graph data for demonstration
+                    const sampleGraph = {
+                        nodes: [
+                            { id: 1, text: "I was at home all evening on December 15th." },
+                            { id: 2, text: "I didn't leave my apartment after 6 PM." },
+                            { id: 3, text: "Around 8 PM, I went to get food from the convenience store." },
+                            { id: 4, text: "I've never met the defendant before this incident." },
+                            { id: 5, text: "The defendant and I had a business relationship for two years." }
+                        ],
+                        edges: [
+                            { source: 1, target: 3, issues: ['contradiction_negation', 'numeric_mismatch'], questions: ["How do you reconcile being home all evening with going out at 8 PM?"] },
+                            { source: 2, target: 3, issues: ['contradiction_negation'], questions: ["Did you leave your apartment after 6 PM or not?"] },
+                            { source: 4, target: 5, issues: ['contradiction_negation'], questions: ["How long have you known the defendant?", "Have you worked together before?"] }
+                        ]
+                    };
+                    
+                    // Render the graph
+                    renderGraph(sampleGraph);
+                    
+                    // Show results and graph sections
+                    resultsSection.style.display = 'block';
+                    graphContainer.style.display = 'block';
+                    
+                    // Reset button
+                    analyzeBtn.innerHTML = originalText;
+                    analyzeBtn.disabled = false;
+                    
+                    // Scroll to results
+                    resultsSection.scrollIntoView({ behavior: 'smooth' });
+                }, 2000);
+            });
+            
+            // Function to render the testimony graph
+            function renderGraph(graph) {
+                const width = document.getElementById('testimony-graph').clientWidth;
+                const height = 500;
+                
+                // Clear any existing graph
+                d3.select("#testimony-graph").selectAll("*").remove();
+                
+                const svg = d3.select("#testimony-graph").append("svg")
+                    .attr("width", width)
+                    .attr("height", height);
+                
+                // Define color by issue type
+                function edgeColor(issues) {
+                    if (issues.includes('contradiction_negation')) return 'red';
+                    if (issues.includes('numeric_mismatch')) return 'blue';
+                    if (issues.includes('date_mismatch')) return 'green';
+                    if (issues.includes('vagueness')) return 'orange';
+                    return 'gray';
+                }
+                
+                // Set up the simulation
+                const simulation = d3.forceSimulation(graph.nodes)
+                    .force("link", d3.forceLink(graph.edges).id(d => d.id).distance(120))
+                    .force("charge", d3.forceManyBody().strength(-400))
+                    .force("center", d3.forceCenter(width / 2, height / 2));
+                
+                // Draw edges
+                const link = svg.append("g")
+                    .selectAll("line")
+                    .data(graph.edges)
+                    .enter().append("line")
+                    .attr("stroke-width", 3)
+                    .attr("stroke", d => edgeColor(d.issues))
+                    .attr("stroke-dasharray", function(d) {
+                        return d.issues.includes('vagueness') ? "5,5" : "0";
+                    });
+                
+                // Draw nodes
+                const node = svg.append("g")
+                    .selectAll("circle")
+                    .data(graph.nodes)
+                    .enter().append("circle")
+                    .attr("r", 18)
+                    .attr("fill", "#66c2a5")
+                    .call(drag(simulation));
+                
+                // Node text
+                const label = svg.append("g")
+                    .selectAll("text")
+                    .data(graph.nodes)
+                    .enter().append("text")
+                    .attr("dy", 5)
+                    .attr("dx", -15)
+                    .text(d => "S" + d.id)
+                    .attr("font-size", "12px")
+                    .attr("font-weight", "bold")
+                    .attr("fill", "white");
+                
+                // On node/edge click: Show details
+                node.on("click", (event, d) => {
+                    const relatedEdges = graph.edges.filter(e => e.source.id === d.id || e.target.id === d.id);
+                    let out = `<strong>Sentence S${d.id}</strong>:<br>${d.text}<br><hr>`;
+                    
+                    if (relatedEdges.length > 0) {
+                        out += "<strong>Related connections:</strong><br>";
+                        relatedEdges.forEach(e => {
+                            out += `<b>Link to S${e.source.id === d.id ? e.target.id : e.source.id}:</b> Issues: ${e.issues.join(', ')}<br>`;
+                            out += e.questions ? `<ul>${e.questions.map(q => `<li>${q}</li>`).join('')}</ul>` : '';
+                        });
+                    } else {
+                        out += "No connections found to other statements.";
+                    }
+                    
+                    showDetails(out);
+                });
+                
+                link.on("click", (event, d) => {
+                    let out = `<b>Connection between S${d.source.id} and S${d.target.id}:</b><br>`;
+                    out += `Issues: ${d.issues.join(", ")}<hr>`;
+                    out += d.questions ? `<strong>Suggested questions:</strong><ul>${d.questions.map(q => `<li>${q}</li>`).join('')}</ul>` : '';
+                    showDetails(out);
+                });
+                
+                // Update positions on each tick of the simulation
+                simulation.on("tick", () => {
+                    link
+                        .attr("x1", d => d.source.x)
+                        .attr("y1", d => d.source.y)
+                        .attr("x2", d => d.target.x)
+                        .attr("y2", d => d.target.y);
+                    
+                    node
+                        .attr("cx", d => d.x)
+                        .attr("cy", d => d.y);
+                    
+                    label
+                        .attr("x", d => d.x)
+                        .attr("y", d => d.y);
+                });
+                
+                // Drag functions for nodes
+                function drag(simulation) {
+                    function dragstarted(event, d) {
+                        if (!event.active) simulation.alphaTarget(0.3).restart();
+                        d.fx = d.x;
+                        d.fy = d.y;
+                    }
+                    
+                    function dragged(event, d) {
+                        d.fx = event.x;
+                        d.fy = event.y;
+                    }
+                    
+                    function dragended(event, d) {
+                        if (!event.active) simulation.alphaTarget(0);
+                        d.fx = null;
+                        d.fy = null;
+                    }
+                    
+                    return d3.drag()
+                        .on("start", dragstarted)
+                        .on("drag", dragged)
+                        .on("end", dragended);
+                }
+            }
+            
+            // Function to show details in a panel
+            function showDetails(html) {
+                let box = document.getElementById('graph-details');
+                if (!box) {
+                    box = document.createElement('div');
+                    box.id = 'graph-details';
+                    document.body.appendChild(box);
+                }
+                box.innerHTML = `<div style="padding: 10px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between; align-items: center;">
+                                    <strong>Details</strong>
+                                    <button onclick="document.getElementById('graph-details').style.display = 'none'" style="background: none; border: none; cursor: pointer; font-size: 16px;">×</button>
+                                 </div>
+                                 <div style="padding: 15px;">${html}</div>`;
+                box.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Checker | Legal Insight AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #ffffff;
+            --accent: #e8e8e8;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --highlight: #f5f5f5;
+            --border-radius: 4px;
+            --box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--secondary);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        /* Navigation */
+        nav {
+            width: 260px;
+            background: var(--primary);
+            color: var(--secondary);
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+        }
+        
+        .logo-container {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            color: var(--secondary);
+            margin-right: 12px;
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            flex: 1;
+            padding: 1.5rem 0;
+            overflow-y: auto;
+        }
+        
+        .nav-links ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .nav-links li {
+            margin-bottom: 0.2rem;
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--secondary);
+        }
+        
+        .nav-links a.active {
+            background: rgba(255,255,255,0.1);
+            color: var(--secondary);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .nav-links i {
+            width: 24px;
+            text-align: center;
+            margin-right: 12px;
+            font-size: 1rem;
+        }
+        
+        .nav-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+        }
+        
+        /* Main Content */
+        main {
+            flex: 1;
+            background: var(--secondary);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* Compliance Checker Styles */
+        .compliance-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+        
+        .compliance-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .compliance-header p {
+            color: var(--text-light);
+            max-width: 700px;
+        }
+        
+        /* Upload Section */
+        .upload-section {
+            background: var(--secondary);
+            border: 1px dashed var(--border);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            transition: var(--transition);
+        }
+        
+        .upload-section:hover {
+            border-color: var(--primary);
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .upload-title {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .upload-description {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .file-upload-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .file-upload-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.5rem;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .file-upload-label:hover {
+            background: #222;
+        }
+        
+        .file-upload-label i {
+            margin-right: 0.5rem;
+        }
+        
+        .file-upload-input {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-name {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .analyze-btn {
+            background: var(--primary);
+            color: var(--secondary);
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .analyze-btn:hover {
+            background: #222;
+        }
+        
+        /* Results Section */
+        .results-section {
+            display: none;
+            margin-top: 3rem;
+        }
+        
+        /* Compliance Score */
+        .compliance-score {
+            font-size: 1.8rem;
+            font-weight: bold;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-bottom: 2rem;
+            background: var(--highlight);
+            border: 1px solid var(--border);
+        }
+        
+        /* Issue Cards */
+        .issue-card {
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--primary);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+        }
+        
+        .issue-high {
+            border-left-color: #d32f2f;
+        }
+        
+        .issue-medium {
+            border-left-color: #ffa000;
+        }
+        
+        .issue-low {
+            border-left-color: #388e3c;
+        }
+        
+        /* Missing Clauses */
+        .missing-clause {
+            background: var(--highlight);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: var(--border-radius);
+            border-left: 3px solid var(--primary);
+        }
+        
+        /* Badges */
+        .badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .badge-high {
+            background-color: #d32f2f;
+            color: white;
+        }
+        
+        .badge-medium {
+            background-color: #ffa000;
+            color: black;
+        }
+        
+        .badge-low {
+            background-color: #388e3c;
+            color: white;
+        }
+        
+        /* Document Preview */
+        .document-preview {
+            max-height: 400px;
+            overflow-y: auto;
+            background: var(--highlight);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--border);
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: var(--border-radius);
+            background: var(--secondary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            
+            nav {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+            
+            .nav-links {
+                max-height: 0;
+                overflow: hidden;
+            }
+            
+            .logo-container {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                cursor: pointer;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+                color: var(--secondary);
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .compliance-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .upload-section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <a href="/" class="logo">
+                <i class="fas fa-balance-scale"></i>
+                <span>Legal Insight</span>
+            </a>
+            <i class="fas fa-bars mobile-menu-toggle" style="display: none;"></i>
+        </div>
+        
+        <div class="nav-links">
+            <ul>
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/document_analyzer"><i class="fas fa-file-contract"></i> Document Analysis</a></li>
+                <li><a href="/jurisdictional_analysis"><i class="fas fa-globe"></i> Cross-Jurisdictional Analysis</a></li>
+                <li><a href="/past_cases"><i class="fas fa-gavel"></i> Case Database</a></li>
+                <li><a href="/ipc_chatbot"><i class="fas fa-robot"></i> IPC Assistant</a></li>
+                <li><a href="/compliance_checker" class="active"><i class="fas fa-clipboard-check"></i> Compliance Review</a></li>
+                <li><a href="/cross_examination"><i class="fas fa-question-circle"></i> Cross Examination</a></li>
+            </ul>
+        </div>
+        
+    
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="compliance-header">
+                <h1><i class="fas fa-clipboard-check"></i> Compliance Review</h1>
+                <p>Upload legal documents to check for regulatory compliance, identify missing clauses, and receive actionable recommendations.</p>
+            </div>
+            
+            <!-- Upload Section -->
+            <form id="compliance-form" method="POST" enctype="multipart/form-data">
+                <div class="upload-section">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3 class="upload-title">Upload Your Legal Document</h3>
+                    <p class="upload-description">Supported formats: PDF, DOCX. Maximum file size: 10MB.</p>
+                    
+                    <div class="file-upload-wrapper">
+                        <label class="file-upload-label">
+                            <i class="fas fa-folder-open"></i> Choose File
+                            <input type="file" id="file" name="file" class="file-upload-input" required>
+                        </label>
+                        <div id="file-name" class="file-name">No file selected</div>
+                    </div>
+                    
+                    <div class="form-group" style="max-width: 400px; margin: 0 auto;">
+                        <label for="doc_type">Document Type:</label>
+                        <select id="doc_type" name="doc_type">
+                            <option value="auto">Auto-detect</option>
+                            <option value="contract">Contract/Agreement</option>
+                            <option value="privacy_policy">Privacy Policy</option>
+                            <option value="company_document">Company Document</option>
+                            <option value="terms_service">Terms of Service</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="analyze-btn" id="analyze-btn">
+                        <i class="fas fa-search"></i> Check Compliance
+                    </button>
+                </div>
+            </form>
+            
+            <!-- Results Section -->
+            <div class="results-section" id="results-section">
+                <!-- Compliance Score -->
+                <div class="compliance-score">
+                    Compliance Score: <span id="compliance-score-value">0</span>/100
+                    <div style="font-size: 1rem; margin-top: 0.5rem; color: var(--text-light);" id="compliance-status">
+                        <i class="fas fa-times-circle"></i> Weak Compliance
+                    </div>
+                </div>
+                
+                <!-- Missing Clauses -->
+                <div class="mb-4">
+                    <h3><i class="fas fa-exclamation-circle"></i> Missing Required Clauses</h3>
+                    <p>These essential clauses were not found in your document:</p>
+                    
+                    <div class="missing-clause">
+                        <h5>Data Protection Clause</h5>
+                        <p><strong>Regulation:</strong> GDPR Article 32</p>
+                        <p><strong>Severity:</strong> 
+                            <span class="badge badge-high">High</span>
+                        </p>
+                        <p>This clause outlines how personal data is protected and handled in compliance with data protection regulations.</p>
+                    </div>
+                    
+                    <div class="missing-clause">
+                        <h5>Termination Clause</h5>
+                        <p><strong>Regulation:</strong> Standard Contract Requirement</p>
+                        <p><strong>Severity:</strong> 
+                            <span class="badge badge-medium">Medium</span>
+                        </p>
+                        <p>Specifies conditions under which the agreement can be terminated by either party.</p>
+                    </div>
+                </div>
+                
+                <!-- Compliance Issues -->
+                <div class="mb-4">
+                    <h3><i class="fas fa-search"></i> Compliance Issues Found</h3>
+                    <p>Potential compliance problems identified in your document:</p>
+                    
+                    <div class="issue-card issue-high">
+                        <h5>Ambiguous Liability Limitations</h5>
+                        <p><strong>Example:</strong> "Company shall not be liable for any indirect damages" - too vague</p>
+                        <p><strong>Regulation:</strong> Consumer Protection Act</p>
+                        <p><strong>Severity:</strong> 
+                            <span class="badge badge-high">High</span>
+                        </p>
+                        <p>Liability limitations must be specific and clearly defined to be enforceable.</p>
+                    </div>
+                    
+                    <div class="issue-card issue-medium">
+                        <h5>Insufficient Dispute Resolution Details</h5>
+                        <p><strong>Example:</strong> Missing specific arbitration procedures</p>
+                        <p><strong>Regulation:</strong> Standard Contract Requirements</p>
+                        <p><strong>Severity:</strong> 
+                            <span class="badge badge-medium">Medium</span>
+                        </p>
+                        <p>Dispute resolution clauses should specify jurisdiction, venue, and process details.</p>
+                    </div>
+                </div>
+                
+                <!-- Recommendations -->
+                <div class="mb-4">
+                    <h3><i class="fas fa-lightbulb"></i> Recommendations</h3>
+                    <div class="missing-clause">
+                        <ul>
+                            <li>Add a comprehensive data protection clause compliant with GDPR requirements</li>
+                            <li>Include a detailed termination clause with notice periods</li>
+                            <li>Specify exact liability limitations with clear monetary caps</li>
+                            <li>Add detailed dispute resolution procedures including jurisdiction and venue</li>
+                            <li>Include a force majeure clause for unexpected circumstances</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Document Preview -->
+                <div class="mb-4">
+                    <h3><i class="fas fa-file-alt"></i> Document Preview</h3>
+                    <div class="document-preview">
+                        <pre>Service Agreement
+
+This Agreement is made and entered into as of [Date], by and between [Company Name], with its principal place of business at [Address] ("Company"), and [Client Name], with its principal place of business at [Address] ("Client").
+
+1. Services
+Company shall provide to Client the following services: [Description of Services].
+
+2. Payment Terms
+Client shall pay Company the amount of $[Amount] payable within 30 days of invoice receipt.
+
+3. Confidentiality
+Both parties agree not to disclose any confidential information received during the term of this agreement.
+
+4. Limitation of Liability
+Company shall not be liable for any indirect, special, or consequential damages.
+
+5. Governing Law
+This Agreement shall be governed by the laws of [State/Country].
+
+[Additional content truncated for preview...]
+</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Mobile menu toggle for smaller screens
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggle = document.querySelector('.mobile-menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (toggle && window.innerWidth <= 992) {
+                toggle.style.display = 'block';
+                
+                toggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                });
+            }
+            
+            // File upload name display
+            const fileUpload = document.getElementById('file');
+            const fileName = document.getElementById('file-name');
+            
+            fileUpload.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    fileName.textContent = this.files[0].name;
+                } else {
+                    fileName.textContent = 'No file selected';
+                }
+            });
+            
+            // Form submission handler
+            const form = document.getElementById('compliance-form');
+            const resultsSection = document.getElementById('results-section');
+            const analyzeBtn = document.getElementById('analyze-btn');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                const originalText = analyzeBtn.innerHTML;
+                analyzeBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+                analyzeBtn.disabled = true;
+                
+                // Simulate analysis
+                setTimeout(() => {
+                    // Show results section
+                    resultsSection.style.display = 'block';
+                    
+                    // Update compliance score
+                    document.getElementById('compliance-score-value').textContent = '68';
+                    
+                    // Update compliance status
+                    const statusElement = document.getElementById('compliance-status');
+                    statusElement.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Moderate Compliance';
+                    
+                    // Reset button
+                    analyzeBtn.innerHTML = originalText;
+                    analyzeBtn.disabled = false;
+                    
+                    // Scroll to results
+                    resultsSection.scrollIntoView({ behavior: 'smooth' });
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!-- templates/clause_comparison.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Clause Comparison Across Jurisdictions</h2>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="clause_text">Legal Clause Text:</label>
+            <textarea class="form-control" id="clause_text" name="clause_text" rows="4" required>{% if clause_text %}{{ clause_text }}{% endif %}</textarea>
+        </div>
+        <div class="form-group">
+            <label for="jurisdiction">Source Jurisdiction:</label>
+            <select class="form-control" id="jurisdiction" name="jurisdiction">
+                {% for code, name in [('US', 'United States'), ('UK', 'United Kingdom'), 
+                                    ('IN', 'India'), ('DE', 'Germany'), 
+                                    ('FR', 'France'), ('JP', 'Japan')] %}
+                <option value="{{ code }}" {% if jurisdiction == code %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Compare</button>
+    </form>
+    
+    {% if results %}
+    <div class="mt-5">
+        <h3>Comparison Results</h3>
+        <div class="card mb-4">
+            <div class="card-header">
+                Source Clause ({{ results.source_jurisdiction }})
+            </div>
+            <div class="card-body">
+                <blockquote class="blockquote">
+                    <p>{{ results.source_clause }}</p>
+                </blockquote>
+            </div>
+        </div>
+        
+        <h4>Jurisdictional Matches</h4>
+        {% if results.matches %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Jurisdiction</th>
+                        <th>Similarity</th>
+                        <th>Equivalent Clause</th>
+                        <th>Key Differences</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for match in results.matches %}
+                    <tr>
+                        <td>{{ match.jurisdiction }}</td>
+                        <td>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: {{ match.similarity_score * 100 }}%">
+                                    {{ match.similarity_score }}
+                                </div>
+                            </div>
+                        </td>
+                        <td>{{ match.clause_text[:200] }}{% if match.clause_text|length > 200 %}...{% endif %}</td>
+                        <td>
+                            {% if match.differences %}
+                            <ul>
+                                {% if match.differences.unique_to_source %}
+                                <li>Source only: {{ match.differences.unique_to_source|join(', ') }}</li>
+                                {% endif %}
+                                {% if match.differences.unique_to_target %}
+                                <li>Target only: {{ match.differences.unique_to_target|join(', ') }}</li>
+                                {% endif %}
+                            </ul>
+                            {% else %}
+                            Minor differences
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-warning">
+            No significant matches found in other jurisdictions.
+        </div>
+        {% endif %}
+        
+        {% if results.warnings %}
+        <div class="alert alert-danger mt-4">
+            <h5>Warnings:</h5>
+            <ul>
+                {% for warning in results.warnings %}
+                <li>{{ warning }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                Recommendations
+            </div>
+            <div class="card-body">
+                <ul>
+                    {% for rec in results.recommendations %}
+                    <li>{{ rec }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

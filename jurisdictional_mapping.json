@@ -1,0 +1,104 @@
+{
+    "US": [
+        {
+            "text": "The parties agree to submit to the exclusive jurisdiction of the federal and state courts located in the Southern District of New York.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "This Agreement shall be governed by, and construed in accordance with, the laws of the State of Delaware, without regard to its conflict of law rules.",
+            "type": "governing_law"
+        },
+        {
+            "text": "The parties consent to the personal jurisdiction of the courts of the State of California, County of Los Angeles, for any dispute arising under this Agreement.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "This Agreement shall be governed by and interpreted in accordance with the laws of the State of Illinois, without giving effect to principles of conflicts of law.",
+            "type": "governing_law"
+        },
+        {
+            "text": "Any legal action arising from this Agreement shall be brought exclusively in the courts of the Commonwealth of Massachusetts.",
+            "type": "jurisdiction_clause"
+        }
+    ],
+    "UK": [
+        {
+            "text": "The courts of England and Wales shall have exclusive jurisdiction to hear and determine any suit, action, or proceeding arising from this Agreement.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "This Agreement shall be governed by and construed in accordance with the laws of England and Wales, excluding any conflict of laws provisions.",
+            "type": "governing_law"
+        },
+        {
+            "text": "The parties irrevocably submit to the exclusive jurisdiction of the High Court of Justice in London for all disputes arising out of this Agreement.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "This Agreement shall be governed by English law, and each party agrees to submit to the exclusive jurisdiction of the English courts.",
+            "type": "governing_law"
+        },
+        {
+            "text": "Any dispute or claim arising out of this Agreement shall be subject to the exclusive jurisdiction of the courts of England and Wales.",
+            "type": "jurisdiction_clause"
+        }
+    ],
+    "DE": [
+        {
+            "text": "Für sämtliche Streitigkeiten aus oder im Zusammenhang mit diesem Vertrag ist ausschließlich das Landgericht Berlin zuständig.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "Dieser Vertrag unterliegt ausschließlich dem Recht der Bundesrepublik Deutschland, unter Ausschluss des UN-Kaufrechts.",
+            "type": "governing_law"
+        },
+        {
+            "text": "Ausschließlicher Gerichtsstand für alle Streitigkeiten aus diesem Vertrag ist München I.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "Das Vertragsverhältnis unterliegt deutschem Recht unter Ausschluss der Kollisionsnormen.",
+            "type": "governing_law"
+        },
+        {
+            "text": "Für alle Ansprüche aus oder im Zusammenhang mit diesem Vertrag wird die ausschließliche Zuständigkeit der Gerichte in Frankfurt am Main vereinbart.",
+            "type": "jurisdiction_clause"
+        }
+    ],
+    "FR": [
+        {
+            "text": "Tout litige relatif au présent contrat sera soumis à la compétence exclusive des tribunaux de Paris.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "Le présent contrat est régi et interprété conformément au droit français.",
+            "type": "governing_law"
+        },
+        {
+            "text": "Les parties conviennent que tout différend sera porté devant les tribunaux compétents de Lyon.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "Le présent accord est soumis au droit français, à l'exclusion de toute règle de conflit de lois.",
+            "type": "governing_law"
+        }
+    ],
+    "SG": [
+        {
+            "text": "The parties submit to the exclusive jurisdiction of the courts of Singapore.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "This Agreement shall be governed by and construed in accordance with the laws of Singapore.",
+            "type": "governing_law"
+        },
+        {
+            "text": "Any dispute arising out of or in connection with this Agreement shall be referred to the exclusive jurisdiction of the Singapore courts.",
+            "type": "jurisdiction_clause"
+        },
+        {
+            "text": "The governing law of this Agreement shall be the laws of Singapore, without regard to its conflict of law provisions.",
+            "type": "governing_law"
+        }
+    ]
+}
